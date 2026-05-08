@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Reem Dental Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET & ROOT ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+:root {
+  --mint:        #D4EDE8;
+  /* --sage:        #8BBBB4;   */
+  --sage:        #59a7b3;  
+  /* --teal:        #1E8A7C;*/  
+ --teal:         #13A0B7;;    
+  /* --teal-mid:    #167065; */
+  --teal-mid:    #178d9f;    
+  /* --teal-deep:   #0D4A43; */
+  --teal-deep:   #167381; ; 
+  --pearl:       #FAFCFB;
+  --cream:       #F4F0E8;
+  --ivory:       #FFFDF8;
+  --gold:        #C8974A;
+  --gold-light:  #E6BA7A;
+  --gold-pale:   #FDF3E3;
+  --text-dark:   #0F2421;
+  /* --text-mid:    #3D5A56;   */
+  --text-mid:     #858787; 
+  /* --text-soft:   #7A9994; */
+  --text-soft:   #7ab0b9;
+  --white:       #FFFFFF;
+  --shadow-sm:   0 2px 16px rgba(14,74,67,0.08);
+  --shadow-md:   0 8px 40px rgba(14,74,67,0.13);
+  --shadow-lg:   0 20px 60px rgba(14,74,67,0.18);
+  --radius-sm:   12px;
+  --radius:      20px;
+  --radius-lg:   32px;
+  --t:           0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  --font-display:'Cormorant Garamond', serif;
+  --font-body:   'Outfit', sans-serif;
+  --font-ar:     'Cairo', sans-serif;
+  --reem : #13A0B7 ;
+}
+html[lang="ar"] { direction: rtl; }
+html[lang="ar"] body { font-family: var(--font-ar); }
+body {
+  background: var(--pearl);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 99px; }
+
+/* ===== FIXED SOCIAL SIDEBAR =====
+   CHANGE 1: visible on ALL screen sizes, smaller on mobile */
+.social-sidebar {
+  position: fixed;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 800;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html[lang="ar"] .social-sidebar { left: auto; right: 16px; }
+.social-sidebar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: all var(--t);
+  position: relative;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+}
+.social-sidebar a::after {
+  content: attr(data-label);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--teal-deep);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t);
+}
+html[lang="ar"] .social-sidebar a::after { left: auto; right: calc(100% + 10px); }
+.social-sidebar a:hover::after { opacity: 1; }
+.social-sidebar a:hover { transform: scale(1.15) translateX(3px); }
+html[lang="ar"] .social-sidebar a:hover { transform: scale(1.15) translateX(-3px); }
+.sb-wa  { background: #25D366; }
+.sb-fb  { background: #1877F2; }
+.sb-ig  { background: linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7); }
+.sb-tk  { background: #010101; }
+
+/* ===== SCROLL TO TOP BUTTON ===== */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 900;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-size: 1.3rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 24px rgba(25, 117, 146, 0.4);
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.15);
+  transition: all var(--t);
+  opacity: 0;
+  pointer-events: none;
+  text-decoration: none;
+}
+html[lang="ar"] .scroll-top-btn { right: auto; left: 28px; }
+.scroll-top-btn.visible { opacity: 1; pointer-events: all; }
+.scroll-top-btn:hover { background: var(--teal-deep); transform: translateY(-4px); box-shadow: 0 10px 32px rgba(13,74,67,0.55); }
+
+/* ===== HEADER ===== */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: 76px;
+  padding: 0 clamp(20px,5%,80px);
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(250,252,251,0.9);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(30,138,124,0.1);
+  transition: box-shadow var(--t), background var(--t);
+}
+header.scrolled {
+  box-shadow: 0 4px 32px rgba(13,74,67,0.12);
+  background: rgba(250,252,251,0.98);
+}
+.logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-circle {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--teal-deep));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.3rem; font-weight: 700;
+  flex-shrink: 0;
+  border: 2px solid var(--gold);
+  transition: transform var(--t);
+  overflow: hidden;
+}
+.logo-img-el { width: 100%; height: 100%; object-fit: cover; }
+.logo-wrap:hover .logo-circle { transform: rotate(6deg) scale(1.06); }
+.logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.logo-en { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--teal-deep); letter-spacing: 0.02em; }
+.logo-ar { font-family: var(--font-ar); font-size: 0.72rem; color: var(--gold); font-weight: 700; }
+nav.desk-nav { display: flex; align-items: center; gap: 2px; }
+nav.desk-nav a {
+  font-size: 0.82rem; font-weight: 500; color: var(--text-mid);
+  text-decoration: none; padding: 7px 13px; border-radius: 99px;
+  transition: all var(--t); white-space: nowrap;
+}
+nav.desk-nav a:hover, nav.desk-nav a.active { background: var(--teal); color: #fff; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.lang-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 99px;
+  border: 1.5px solid rgba(30,138,124,0.3);
+  background: transparent; cursor: pointer;
+  font-size: 0.82rem; font-weight: 600; color: var(--teal);
+  font-family: inherit;
+  transition: all var(--t);
+}
+.lang-btn:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+.book-btn-hdr {
+  padding: 9px 22px; border-radius: 99px;
+  background: var(--gold); color: #fff;
+  border: none; cursor: pointer;
+  font-size: 0.85rem; font-weight: 700;
+  font-family: inherit;
+  transition: all var(--t);
+  white-space: nowrap;
+}
+.book-btn-hdr:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,151,74,0.4); }
+.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+.burger span { display: block; width: 22px; height: 2px; background: var(--teal-deep); border-radius: 2px; transition: all var(--t); }
+.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav */
+.mob-nav {
+  display: none;
+  position: fixed; top: 76px; left: 0; right: 0; z-index: 999;
+  background: rgba(250,252,251,0.98);
+  backdrop-filter: blur(20px);
+  flex-direction: column; gap: 4px;
+  padding: 20px clamp(20px,5%,80px) 28px;
+  border-bottom: 1px solid rgba(30,138,124,0.1);
+  box-shadow: 0 12px 40px rgba(13,74,67,0.15);
+  transform: translateY(-8px); opacity: 0;
+  transition: opacity var(--t), transform var(--t);
+}
+.mob-nav.open { display: flex; transform: translateY(0); opacity: 1; }
+.mob-nav a {
+  font-size: 1rem; font-weight: 500; color: var(--text-mid);
+  text-decoration: none; padding: 13px 18px; border-radius: var(--radius-sm);
+  transition: all var(--t);
+}
+.mob-nav a:hover { background: var(--teal); color: #fff; }
+
+/* ===== HERO ===== */
+.hero {
+  margin-top: 76px;
+  height: calc(100vh - 76px);
+  min-height: 500px;
+  max-height: 900px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-track { position: absolute; inset: 0; }
+.hero-slide {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 8s ease;
+  transform: scale(1);
+}
+.hero-slide.active img { transform: scale(1.07); }
+.hero-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(81, 181, 203, 0.55) 0%, rgba(52, 157, 189, 0.72) 100%);
+}
+.hero-content {
+  position: absolute; z-index: 4;
+  top: 50%; left: 50%;
+  transform: translate(-50%, calc(-50% + 24px));
+  width: 90%;
+  max-width: 700px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.7s ease 0.25s, transform 0.7s ease 0.25s;
+}
+.hero-slide.active .hero-content {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(200,151,74,0.22);
+  border: 1px solid rgba(200,151,74,0.55);
+  border-radius: 99px; padding: 6px 18px;
+  margin-bottom: 22px;
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.1em;
+}
+.hero-pill::before { content: '✦'; color: var(--gold); font-size: 0.65rem; }
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  font-weight: 700; color: #fff;
+  line-height: 1.12;
+  margin-bottom: 18px;
+  font-style: italic;
+}
+html[lang="ar"] .hero-h1 { font-family: var(--font-ar); font-style: normal; }
+.hero-p {
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 34px;
+  line-height: 1.85;
+  font-weight: 300;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.btn-gold {
+  background: var(--gold);
+  color: #fff;
+  padding: 14px 32px; border-radius: 99px;
+  font-weight: 700; font-size: 0.9rem;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all var(--t);
+  box-shadow: 0 6px 26px rgba(200,151,74,0.45);
+  font-family: inherit;
+  display: inline-block;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 10px 36px rgba(200,151,74,0.55); }
+.btn-ghost {
+  background: transparent; color: #fff;
+  padding: 14px 32px; border-radius: 99px;
+  font-weight: 500; font-size: 0.9rem;
+  text-decoration: none; border: 1.5px solid rgba(255,255,255,0.55); cursor: pointer;
+  transition: all var(--t); display: inline-block;
+  font-family: inherit;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.18); border-color: #fff; }
+.hero-arrow-btn {
+  position: absolute; top: 50%; z-index: 5;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  cursor: pointer; color: #fff; font-size: 1.4rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--t);
+}
+.hero-arrow-btn:hover { background: var(--gold); border-color: var(--gold); }
+.hero-arrow-btn.lft { left: 2.5%; transform: translateY(-50%); }
+.hero-arrow-btn.rgt { right: 2.5%; transform: translateY(-50%); }
+.hero-dots-bar {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; z-index: 5;
+}
+.hdot {
+  width: 8px; height: 8px; border-radius: 4px;
+  background: rgba(255,255,255,0.45);
+  cursor: pointer; transition: all var(--t); border: none; padding: 0;
+}
+.hdot.active { width: 32px; background: var(--gold); }
+
+/* ===== STATS BAND ===== */
+.stats-band {
+  background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal) 100%);
+  padding: 52px clamp(20px,5%,80px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+.stats-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.stat-item { text-align: center; position: relative; padding: 10px 20px; }
+.stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute; right: 0; top: 15%; bottom: 15%;
+  width: 1px;
+  background: rgba(255,255,255,0.18);
+}
+html[lang="ar"] .stat-item:not(:last-child)::after { right: auto; left: 0; }
+.stat-num-el {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--gold-light);
+  display: block;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-lbl {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.78);
+  font-weight: 400;
+}
+
+/* ===== SECTION COMMON ===== */
+section { padding: clamp(60px,8vw,110px) clamp(20px,5%,80px); }
+.s-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--teal); font-weight: 700; margin-bottom: 12px;
+}
+.s-eyebrow::before, .s-eyebrow::after {
+  content: ''; display: block;
+  width: 24px; height: 1.5px; background: var(--teal); opacity: 0.5;
+}
+.s-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700; color: var(--text-dark);
+  line-height: 1.15; margin-bottom: 16px;
+}
+html[lang="ar"] .s-title { font-family: var(--font-ar); }
+.s-sub {
+  font-size: 1.05rem; color: var(--text-mid);
+  max-width: 520px; line-height: 1.85;
+  font-weight: 300;
+}
+.sec-hdr { margin-bottom: 60px; }
+.sec-hdr.ctr { text-align: center; }
+.sec-hdr.ctr .s-eyebrow { justify-content: center; }
+.sec-hdr.ctr .s-sub { margin: 0 auto; }
+
+/* ===== REVEAL ===== */
+.rv { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.rv.in { opacity: 1; transform: translateY(0); }
+.rv.d1 { transition-delay: 0.1s; }
+.rv.d2 { transition-delay: 0.2s; }
+.rv.d3 { transition-delay: 0.3s; }
+.rv.d4 { transition-delay: 0.4s; }
+
+/* ===== ABOUT SECTION =====
+   CHANGES 2, 3, 4:
+   - Desktop EN: content LEFT (order 1), visuals RIGHT (order 2)
+   - Desktop AR: content RIGHT (order 2), visuals LEFT (order 1)
+   - Mobile: visuals always on top, content below (unchanged)
+*/
+#about {
+  background: var(--ivory);
+  position: relative;
+  overflow: hidden;
+}
+#about::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(30,138,124,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+#about::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,151,74,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+/* === EN (LTR): content left, visuals right === */
+.about-content { order: 1; }
+.about-visuals  { order: 2; }
+
+/* === AR (RTL): content right, visuals left ===
+   In RTL the grid flows right-to-left, so we flip the orders:
+   order:1 = appears on the RIGHT in RTL, order:2 = appears on the LEFT */
+html[lang="ar"] .about-content { order: 2; }
+html[lang="ar"] .about-visuals  { order: 1; }
+
+.about-visuals {
+  position: relative;
+  height: 540px;
+}
+.about-img-main {
+  position: absolute;
+  top: 0; left: 0;
+  width: 72%;
+  height: 420px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.about-img-main img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.about-img-main:hover img { transform: scale(1.05); }
+.about-img-secondary {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 58%;
+  height: 280px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 5px solid var(--ivory);
+}
+.about-img-secondary img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.about-img-secondary:hover img { transform: scale(1.05); }
+.about-year-badge {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-10%, -50%);
+  z-index: 5;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: #fff;
+  box-shadow: 0 8px 32px rgba(200,151,74,0.5);
+  border: 4px solid #fff;
+  text-align: center;
+  line-height: 1.1;
+}
+.about-year-badge strong {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 700; display: block;
+}
+.about-year-badge span { font-size: 0.68rem; font-weight: 600; opacity: 0.88; text-transform: uppercase; letter-spacing: 0.06em; }
+.about-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.18;
+  margin-bottom: 22px;
+}
+html[lang="ar"] .about-tagline { font-family: var(--font-ar); }
+.about-tagline em { color: var(--teal); font-style: italic; }
+.about-desc {
+  font-size: 1rem; color: var(--text-mid);
+  line-height: 1.95; margin-bottom: 32px; font-weight: 300;
+}
+.about-pillars {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px; margin-bottom: 36px;
+}
+.about-pillar {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 16px 18px;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(30,138,124,0.1);
+  transition: all var(--t);
+}
+.about-pillar:hover { border-color: var(--teal); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+.about-pillar-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: rgba(30,138,124,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.about-pillar-icon.gold-bg { background: rgba(200,151,74,0.12); }
+.about-pillar-text strong {
+  display: block; font-size: 0.88rem; font-weight: 700;
+  color: var(--text-dark); margin-bottom: 3px;
+}
+.about-pillar-text span { font-size: 0.8rem; color: var(--text-soft); }
+.about-cta-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.btn-teal {
+  background: var(--teal);
+  color: #fff;
+  padding: 14px 32px; border-radius: 99px;
+  font-weight: 700; font-size: 0.9rem;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all var(--t);
+  box-shadow: 0 6px 26px rgba(30,138,124,0.35);
+  font-family: inherit;
+  display: inline-block;
+}
+.btn-teal:hover { background: var(--teal-mid); transform: translateY(-3px); box-shadow: 0 10px 36px rgba(30,138,124,0.45); }
+.about-phone-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.9rem; color: var(--text-mid); font-weight: 500;
+}
+.about-phone-row a { color: var(--teal); font-weight: 700; text-decoration: none; }
+.about-phone-row a:hover { text-decoration: underline; }
+
+/* ===== SERVICES ===== */
+#services {
+  background: var(--pearl);
+  position: relative; overflow: hidden;
+}
+#services::before {
+  content: 'SMILE';
+  position: absolute; right: -2%; top: -2%;
+  font-family: var(--font-display); font-size: 14vw; font-weight: 700;
+  color: rgba(30,138,124,0.04); letter-spacing: 0.04em;
+  pointer-events: none; line-height: 1;
+}
+.srv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.srv-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--t);
+  cursor: default;
+  position: relative;
+}
+.srv-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+.srv-img-wrap { position: relative; height: 200px; overflow: hidden; }
+.srv-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+.srv-card:hover .srv-img-wrap img { transform: scale(1.08); }
+.srv-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(13,74,67,0.55) 100%);
+}
+.srv-emoji {
+  position: absolute; bottom: 14px; right: 14px;
+  width: 42px; height: 42px; border-radius: 12px;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+html[lang="ar"] .srv-emoji { right: auto; left: 14px; }
+.srv-body { padding: 26px 28px 30px; }
+.srv-body h3 {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+  color: var(--text-dark); margin-bottom: 10px; line-height: 1.2;
+}
+html[lang="ar"] .srv-body h3 { font-family: var(--font-ar); }
+.srv-body p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.8; }
+.srv-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px; font-size: 0.85rem; font-weight: 600;
+  color: var(--teal); text-decoration: none;
+  transition: gap var(--t);
+}
+.srv-link:hover { gap: 10px; }
+
+/* ===== TEAM ===== */
+#team { background: var(--cream); }
+.team-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.team-card {
+  border-radius: var(--radius-lg); overflow: hidden;
+  background: #fff; box-shadow: var(--shadow-sm);
+  transition: all var(--t);
+  position: relative;
+}
+.team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.team-img { position: relative; height: 290px; overflow: hidden; }
+.team-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.7s ease; }
+.team-card:hover .team-img img { transform: scale(1.06); }
+.team-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(13,74,67,0.72) 0%, transparent 55%);
+  opacity: 0; transition: opacity var(--t);
+}
+.team-card:hover .team-img-overlay { opacity: 1; }
+.team-badge {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--gold); color: #fff;
+  padding: 4px 12px; border-radius: 99px;
+  font-size: 0.73rem; font-weight: 700; letter-spacing: 0.05em;
+}
+html[lang="ar"] .team-badge { left: auto; right: 16px; }
+.team-body { padding: 22px 24px 24px; }
+.team-body h3 {
+  font-family: var(--font-display); font-size: 1.22rem; font-weight: 700;
+  color: var(--text-dark); margin-bottom: 5px;
+}
+html[lang="ar"] .team-body h3 { font-family: var(--font-ar); }
+.team-spec { font-size: 0.8rem; color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.team-exp { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; }
+.team-years {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 14px;
+  background: rgba(30,138,124,0.08); color: var(--teal-deep);
+  padding: 5px 14px; border-radius: 99px;
+  font-size: 0.78rem; font-weight: 700;
+}
+
+/* ===== BEFORE & AFTER ===== */
+#results {
+  background: linear-gradient(160deg, var(--teal-deep) 0%, #0f5d69 100%);
+  position: relative; overflow: hidden;
+}
+#results::before {
+  content: '';
+  position: absolute; top: -40%; right: -10%;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,151,74,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+#results .s-eyebrow { color: var(--gold-light); }
+#results .s-eyebrow::before, #results .s-eyebrow::after { background: var(--gold-light); }
+#results .s-title { color: #fff; }
+#results .s-sub { color: rgba(255,255,255,0.65); }
+.ba-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.ba-card {
+  border-radius: var(--radius); overflow: hidden;
+  cursor: pointer; position: relative;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  transition: transform var(--t), box-shadow var(--t);
+}
+.ba-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+.ba-pair { display: grid; grid-template-columns: 1fr 1fr; height: 270px; }
+.ba-side { position: relative; overflow: hidden; }
+.ba-side img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+.ba-card:hover .ba-side img { transform: scale(1.06); }
+.ba-tag {
+  position: absolute; top: 10px; z-index: 3;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+  color: #fff; padding: 4px 10px; border-radius: 99px;
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.ba-tag.l { left: 8px; }
+.ba-tag.r { right: 8px; }
+.ba-divider {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 3px; background: var(--gold); z-index: 4;
+  transform: translateX(-50%);
+}
+.ba-divider-dot {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--gold); color: var(--teal-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; font-weight: 800;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.ba-caption {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 5;
+  padding: 14px 18px;
+  background: linear-gradient(to top, rgba(18, 137, 158, 0.9) 0%, rgba(13,74,67,0.5) 100%);
+  color: #fff; font-size: 0.88rem; font-weight: 600; text-align: center;
+  letter-spacing: 0.02em;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== FAQ ===== */
+#faq {
+  background: var(--cream);
+  position: relative; overflow: hidden;
+}
+#faq::after {
+  content: '';
+  position: absolute; bottom: -80px; left: -80px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(30,138,124,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.faq-wrap { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.faq-item {
+  background: #fff; border-radius: var(--radius);
+  border: 1.5px solid rgba(30,138,124,0.1);
+  overflow: hidden; transition: all var(--t);
+}
+.faq-item.open { border-color: var(--teal); box-shadow: var(--shadow-sm); }
+.faq-q {
+  padding: 22px 26px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; gap: 16px;
+}
+.faq-q-text { font-size: 1rem; font-weight: 600; color: var(--text-dark); flex: 1; line-height: 1.4; }
+html[lang="ar"] .faq-q-text { font-family: var(--font-ar); }
+.faq-icon-wrap {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(30,138,124,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--teal); font-size: 1.1rem; font-weight: 700;
+  flex-shrink: 0; transition: all var(--t);
+}
+.faq-item.open .faq-icon-wrap { background: var(--teal); color: #fff; transform: rotate(45deg); }
+.faq-ans {
+  max-height: 0; overflow: hidden;
+  padding: 0 26px;
+  font-size: 0.94rem; color: var(--text-mid); line-height: 1.85;
+  transition: max-height 0.45s ease, padding 0.35s ease;
+}
+html[lang="ar"] .faq-ans { font-family: var(--font-ar); }
+.faq-item.open .faq-ans { max-height: 320px; padding: 0 26px 22px; }
+
+/* ===== TESTIMONIALS ===== */
+#testimonials {
+  background: var(--pearl);
+  overflow: hidden;
+}
+.testi-outer { position: relative; }
+.testi-track-wrap { overflow: hidden; }
+.testi-track {
+  display: flex;
+  gap: 14px;
+  transition: transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94);
+  will-change: transform;
+}
+.testi-card {
+  flex: 0 0 calc(20% - 12px);
+  min-width: 0;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(14,74,67,0.10);
+  border: 1.5px solid rgba(30,138,124,0.08);
+  transition: all var(--t);
+  position: relative;
+}
+.testi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); border-color: rgba(30,138,124,0.2); }
+.testi-platform-bar {
+  background: var(--teal);
+  padding: 7px 12px;
+  display: flex; align-items: center; gap: 7px;
+}
+.testi-platform-logo { width: 15px; height: 15px; }
+.testi-platform-name {
+  font-size: 0.65rem; font-weight: 700;
+  color: rgba(255,255,255,0.85); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.testi-platform-dots { margin-left: auto; display: flex; gap: 3px; }
+.testi-platform-dots span {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  display: block;
+}
+.testi-card-body { padding: 12px 13px 14px; }
+.testi-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.testi-avatar-img {
+  width: 32px; height: 32px; border-radius: 50%;
+  overflow: hidden; flex-shrink: 0;
+  border: 2px solid var(--mint);
+}
+.testi-avatar-img img { width: 100%; height: 100%; object-fit: cover; }
+.testi-avatar-fallback {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 0.85rem; font-weight: 700; flex-shrink: 0;
+}
+.testi-name { font-weight: 700; color: var(--text-dark); font-size: 0.76rem; line-height: 1.2; }
+html[lang="ar"] .testi-name { font-family: var(--font-ar); }
+.testi-loc { font-size: 0.65rem; color: var(--text-soft); margin-top: 1px; }
+.testi-stars { color: #FBBC04; font-size: 0.72rem; letter-spacing: 0.5px; margin-bottom: 6px; }
+.testi-text {
+  font-size: 0.75rem; color: var(--text-mid);
+  line-height: 1.7; position: relative;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+html[lang="ar"] .testi-text { font-family: var(--font-ar); }
+.testi-time {
+  font-size: 0.63rem; color: var(--text-soft);
+  margin-top: 8px; display: flex; align-items: center; gap: 4px;
+}
+.testi-time::before { content: '🕐'; font-size: 0.6rem; }
+.testi-verified {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 8px;
+  background: rgba(30,138,124,0.08); color: var(--teal);
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 0.62rem; font-weight: 700;
+}
+.testi-nav { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 28px; }
+.t-nav-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid rgba(30,138,124,0.3);
+  background: transparent; color: var(--teal);
+  font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--t);
+}
+.t-nav-btn:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+.t-dots { display: flex; gap: 8px; }
+.tdot { width: 8px; height: 8px; border-radius: 4px; background: rgba(30,138,124,0.22); cursor: pointer; transition: all var(--t); border: none; padding: 0; }
+.tdot.active { width: 28px; background: var(--teal); }
+
+/* ===== BRANCHES & CONTACT ===== */
+#branches { background: var(--ivory); }
+.branch-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 52px; align-items: start; }
+.branch-list { display: flex; flex-direction: column; gap: 16px; }
+.branch-card {
+  background: #fff; border-radius: var(--radius);
+  padding: 22px 24px; border: 2px solid transparent;
+  cursor: pointer; transition: all var(--t);
+  box-shadow: var(--shadow-sm);
+}
+.branch-card.sel { border-color: var(--teal); box-shadow: 0 8px 36px rgba(30,138,124,0.18); }
+.branch-card:hover { border-color: var(--sage); }
+.branch-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.branch-ico {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(30,138,124,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.branch-card.sel .branch-ico { background: var(--teal); }
+.branch-card h3 {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+  color: var(--text-dark);
+}
+html[lang="ar"] .branch-card h3 { font-family: var(--font-ar); }
+.branch-addr { font-size: 0.86rem; color: var(--text-mid); margin-bottom: 6px; padding-left: 56px; }
+html[lang="ar"] .branch-addr { padding-left: 0; padding-right: 56px; }
+.branch-phone { font-size: 0.88rem; color: var(--teal); font-weight: 700; padding-left: 56px; }
+html[lang="ar"] .branch-phone { padding-left: 0; padding-right: 56px; }
+
+/* Contact form */
+.contact-box {
+  background: #fff; border-radius: var(--radius-lg);
+  padding: clamp(28px, 4vw, 42px);
+  box-shadow: var(--shadow-md);
+}
+.contact-box h3 {
+  font-family: var(--font-display); font-size: 1.7rem; font-weight: 700;
+  color: var(--text-dark); margin-bottom: 6px;
+}
+html[lang="ar"] .contact-box h3 { font-family: var(--font-ar); }
+.contact-box > p { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 26px; }
+.fg { margin-bottom: 16px; }
+.fg label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+.fg input, .fg textarea, .fg select {
+  width: 100%; padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(30,138,124,0.15);
+  background: var(--pearl);
+  font-family: inherit; font-size: 0.9rem; color: var(--text-dark);
+  transition: all var(--t); outline: none; resize: none;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus {
+  border-color: var(--teal); box-shadow: 0 0 0 3px rgba(30,138,124,0.1);
+}
+.fg textarea { height: 100px; }
+.fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.send-wa-btn {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, #128C7E, #25D366);
+  color: #fff; border: none; border-radius: 99px;
+  font-size: 0.95rem; font-weight: 700; cursor: pointer;
+  font-family: inherit; letter-spacing: 0.02em;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: all var(--t);
+  box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+}
+.send-wa-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,0.5); }
+.send-wa-btn span { font-size: 1.2rem; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--teal-deep);
+  color: rgba(255,255,255,0.75);
+  padding: 64px clamp(20px,5%,80px) 28px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+.ft-brand p { margin-top: 14px; font-size: 0.88rem; line-height: 1.8; max-width: 300px; }
+.ft-soc { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.ft-soc a {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 0.9rem; text-decoration: none;
+  transition: all var(--t);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  flex-shrink: 0;
+}
+.ft-soc a:hover { transform: translateY(-3px) scale(1.1); }
+.ft-soc .soc-wa { background: #25D366; }
+.ft-soc .soc-ig { background: linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7); }
+.ft-soc .soc-fb { background: #1877F2; }
+.ft-soc .soc-ph { background: var(--teal-mid); }
+.footer-grid h4 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+  color: #fff; margin-bottom: 16px;
+}
+html[lang="ar"] .footer-grid h4 { font-family: var(--font-ar); }
+.footer-grid a {
+  display: flex; align-items: center; gap: 8px; font-size: 0.86rem;
+  color: rgba(255,255,255,0.6); text-decoration: none;
+  margin-bottom: 10px; transition: color var(--t);
+}
+.footer-grid a:hover { color: var(--gold-light); }
+.footer-link-icon {
+  width: 28px; height: 28px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; flex-shrink: 0;
+  background: rgba(255,255,255,0.08);
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 22px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.8rem; flex-wrap: wrap; gap: 10px;
+}
+.footer-bottom .gold { color: var(--gold-light); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .testi-card { flex: 0 0 calc(33.33% - 10px); }
+}
+@media (max-width: 1024px) {
+  .srv-grid, .team-grid, .ba-grid { grid-template-columns: repeat(2, 1fr); }
+  .ba-grid .ba-card:last-child { grid-column: span 2; }
+  .branch-wrap { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  nav.desk-nav { display: none; }
+  .burger { display: flex; }
+  .book-btn-hdr { display: none; }
+  .testi-card { flex: 0 0 calc(50% - 7px); }
+  .about-layout { gap: 40px; }
+}
+
+/* CHANGE 4: Mobile — keep visuals on top, content below, regardless of language.
+   Also CHANGE 1: social sidebar stays visible on mobile (just smaller icons) */
+@media (max-width: 900px) {
+  .about-layout { grid-template-columns: 1fr; }
+  .about-visuals { height: 380px; order: -1 !important; }
+  .about-content { order: 0 !important; }
+  .about-img-main { width: 65%; height: 320px; }
+  .about-img-secondary { width: 55%; height: 220px; }
+}
+
+@media (max-width: 768px) {
+  section { padding: 60px clamp(16px,5%,40px); }
+  .srv-grid, .team-grid, .ba-grid { grid-template-columns: 1fr; }
+  .ba-grid .ba-card:last-child { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .stats-band { grid-template-columns: repeat(2, 1fr); }
+  .testi-card { flex: 0 0 100%; }
+  .hero-content { width: 88%; max-width: 100%; }
+  .fg-row { grid-template-columns: 1fr; }
+  /* CHANGE 1: social sidebar on mobile — smaller size, always visible */
+  .social-sidebar {
+    left: 8px;
+    gap: 8px;
+  }
+  html[lang="ar"] .social-sidebar { left: auto; right: 8px; }
+  .social-sidebar a {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+  /* Hide tooltip labels on mobile to avoid overflow */
+  .social-sidebar a::after { display: none; }
+  .about-pillars { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .hero-arrow-btn { display: none; }
+  .hero-dots-bar { bottom: 16px; }
+}
+
+@media (max-width: 480px) {
+  header { padding: 0 16px; height: 68px; }
+  .mob-nav { top: 68px; }
+  .hero { height: calc(100svh - 68px); margin-top: 68px; }
+  .hero-h1 { font-size: 2rem; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn-gold, .btn-ghost { text-align: center; }
+  .stats-band { grid-template-columns: repeat(2,1fr); padding: 36px 16px; }
+  .ba-pair { height: 200px; }
+  .about-visuals { height: 300px; }
+  .about-img-main { height: 250px; }
+  /* Even smaller sidebar on very small screens */
+  .social-sidebar { left: 5px; gap: 6px; }
+  html[lang="ar"] .social-sidebar { left: auto; right: 5px; }
+  .social-sidebar a { width: 32px; height: 32px; font-size: 0.8rem; }
+}
+
+/* Active nav link */
+nav.desk-nav a.active, .mob-nav a.active { background: var(--teal); color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ===== SOCIAL SIDEBAR ===== -->
+<div class="social-sidebar">
+  <a href="https://wa.me/201095501766" target="_blank" class="sb-wa" data-label="WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.089.537 4.049 1.475 5.747L.057 23.776a.5.5 0 0 0 .61.647l6.162-1.59A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.822 9.822 0 0 1-5.017-1.373l-.36-.213-3.73.961.99-3.621-.235-.372A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+  </a>
+  <a href="https://www.facebook.com/remo.radwan.96" target="_blank" class="sb-fb" data-label="Facebook">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  </a>
+  <a href="https://www.instagram.com/reem.radwan.96/" target="_blank" class="sb-ig" data-label="Instagram">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+  </a>
+</div>
+
+<!-- ===== SCROLL TO TOP ===== -->
+<button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<!-- ===== HEADER ===== -->
+<header id="hdr">
+  <a href="#" class="logo-wrap">
+    <div class="logo-circle">
+      <img src="./reem-dental-clinic-Logo.jpeg" class="logo-img-el" alt="Reem Dental Logo"
+           onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-family:serif;font-size:1.4rem;font-weight:700;\'>F</span>'"/>
+    </div>
+    <div class="logo-text">
+      <span class="logo-en" id="logoEnTxt">Reem Dental Clinic</span>
+      <span class="logo-ar">ابتسامة بالعلم و التقنية</span>
+    </div>
+  </a>
+
+  <nav class="desk-nav" id="deskNav">
+    <a href="#about"        class="nl" data-en="About"        data-ar="من نحن">About</a>
+    <a href="#services"     class="nl" data-en="Services"     data-ar="الخدمات">Services</a>
+    <a href="#team"         class="nl" data-en="Our Team"     data-ar="فريقنا">Our Team</a>
+    <a href="#results"      class="nl" data-en="Results"      data-ar="النتائج">Results</a>
+    <a href="#faq"          class="nl" data-en="FAQ"          data-ar="الأسئلة">FAQ</a>
+    <a href="#testimonials" class="nl" data-en="Reviews"      data-ar="آراء">Reviews</a>
+    <a href="#branches"     class="nl" data-en="Branches"     data-ar="الفروع">Branches</a>
+  </nav>
+
+  <div class="header-right">
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">
+      🌐 <span id="langLbl">العربية</span>
+    </button>
+    <button class="book-btn-hdr" onclick="location.href='#branches'" data-en="Book Now" data-ar="احجز الآن">Book Now</button>
+    <div class="burger" id="burgerBtn" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<nav class="mob-nav" id="mobNav">
+  <a href="#about"        onclick="closeMenu()" data-en="About"        data-ar="من نحن"         class="nl">About</a>
+  <a href="#services"     onclick="closeMenu()" data-en="Services"     data-ar="الخدمات"        class="nl">Services</a>
+  <a href="#team"         onclick="closeMenu()" data-en="Our Team"     data-ar="فريقنا"         class="nl">Our Team</a>
+  <a href="#results"      onclick="closeMenu()" data-en="Results"      data-ar="النتائج"        class="nl">Results</a>
+  <a href="#faq"          onclick="closeMenu()" data-en="FAQ"          data-ar="الأسئلة"        class="nl">FAQ</a>
+  <a href="#testimonials" onclick="closeMenu()" data-en="Reviews"      data-ar="آراء"           class="nl">Reviews</a>
+  <a href="#branches"     onclick="closeMenu()" data-en="Branches"     data-ar="الفروع"         class="nl">Branches</a>
+  <a href="#branches"     onclick="closeMenu()" class="btn-gold" style="text-align:center;margin-top:8px;" data-en="Book Appointment" data-ar="احجز موعد">Book Appointment</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-track">
+
+    <div class="hero-slide active">
+      <img src="./slide1.avif" alt="Dental Clinic Interior" loading="eager"/>
+      <div class="hero-gradient"></div>
+      <div class="hero-content">
+        <div class="hero-pill" data-en="Excellence in Dentistry" data-ar=" التميز في طب الأسنان">Excellence in Dentistry</div>
+        <h1 class="hero-h1" data-en="Your Smile Is<br/>Our Greatest Work" data-ar="ابتسامتك<br/>هي أعظم أعمالنا">Your Smile Is<br/>Our Greatest Work</h1>
+        <p class="hero-p" data-en="Advanced dental care with warmth and precision. Trusted by Handreds across Egypt." data-ar="رعاية أسنان متقدمة بدفء ودقة. موثوق به من قبل المئات في مصر .">Advanced dental care with warmth and precision. Trusted by handreds across Egypt .</p>
+        <div class="hero-btns">
+          <a href="#branches" class="btn-gold" data-en="Book Appointment" data-ar="احجز موعداً">Book Appointment</a>
+          <a href="#services"  class="btn-ghost" data-en="Our Services"   data-ar="خدماتنا">Our Services</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="./slide2.avif" alt="Modern Dental Equipment" loading="lazy"/>
+      <div class="hero-gradient"></div>
+      <div class="hero-content">
+        <div class="hero-pill" data-en="State-of-the-Art Technology" data-ar="أحدث التقنيات">State-of-the-Art Technology</div>
+        <h1 class="hero-h1" data-en="Modern Care,<br/>Lasting Results" data-ar="رعاية حديثة<br/>ونتائج دائمة">Modern Care,<br/>Lasting Results</h1>
+        <p class="hero-p" data-en="From whitening to implants, our specialists deliver world-class results with gentle, compassionate care." data-ar="من التبييض إلى الزراعة، يقدم متخصصونا نتائج عالمية المستوى برعاية لطيفة.">From whitening to implants, our specialists deliver world-class results with gentle, compassionate care.</p>
+        <div class="hero-btns">
+          <a href="#services" class="btn-gold"  data-en="Explore Services" data-ar="استكشف الخدمات">Explore Services</a>
+          <a href="#results"  class="btn-ghost" data-en="See Results"      data-ar="شاهد النتائج">See Results</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="./slide3.avif" alt="Happy Patient Smiling" loading="lazy"/>
+      <div class="hero-gradient"></div>
+      <div class="hero-content">
+        <div class="hero-pill" data-en="Egypt" data-ar="مصر ">Exist in Egypt </div>
+        <h1 class="hero-h1" data-en="Confidence Starts<br/>With Your Smile" data-ar="الثقة تبدأ<br/>بابتسامتك">Confidence Starts<br/>With Your Smile</h1>
+        <p class="hero-p" data-en="Join hundreds of happy patients who've transformed their smiles at Reem Dental Clinic." data-ar="انضم إلى مئات المرضى السعداء الذين غيّروا ابتسامتهم في العيادة .">Join hundreds of happy patients who've transformed their smiles at Reem Dental Clinic.</p>
+        <div class="hero-btns">
+          <a href="#branches"     class="btn-gold"  data-en="Find a Branch" data-ar="ابحث عن فرع">Find a Branch</a>
+          <a href="#testimonials" class="btn-ghost" data-en="Read Reviews"  data-ar="اقرأ الآراء">Read Reviews</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="hero-arrow-btn lft" onclick="heroGo(heroIdx - 1)" aria-label="Previous">‹</button>
+  <button class="hero-arrow-btn rgt" onclick="heroGo(heroIdx + 1)" aria-label="Next">›</button>
+  <div class="hero-dots-bar" id="heroDots">
+    <button class="hdot active" onclick="heroGo(0)"></button>
+    <button class="hdot"        onclick="heroGo(1)"></button>
+    <button class="hdot"        onclick="heroGo(2)"></button>
+  </div>
+</section>
+
+<!-- ===== STATS BAND ===== -->
+<div class="stats-band">
+  <div class="stat-item rv">
+    <span class="stat-num-el" data-target="10">0</span>
+    <div class="stat-lbl" data-en="Years of Experience" data-ar="سنوات خبرة">Years of Experience</div>
+  </div>
+  <div class="stat-item rv d1">
+    <span class="stat-num-el" data-target="200">0</span>
+    <div class="stat-lbl" data-en="Happy Patients" data-ar="مريض سعيد">Happy Patients</div>
+  </div>
+  <div class="stat-item rv d2">
+    <span class="stat-num-el" data-target="3">0</span>
+    <div class="stat-lbl" data-en="Specialist Doctors" data-ar="طبيب متخصص">Specialist Doctors</div>
+  </div>
+  <div class="stat-item rv d3">
+    <span class="stat-num-el" data-target="1">0</span>
+    <div class="stat-lbl" data-en="Branches" data-ar="فروع">Branches</div>
+  </div>
+</div>
+
+<!-- ===== ABOUT SECTION ===== -->
+<!-- CHANGES 2, 3, 4: layout controlled purely by CSS order properties -->
+<section id="about">
+  <div class="about-layout">
+
+    <!-- Content block -->
+    <div class="about-content">
+      <div class="s-eyebrow rv" data-en="About Us" data-ar="من نحن">About Us</div>
+      <h2 class="about-tagline rv" data-en="Built on Trust.<br/>Defined by <em>Excellence</em>." data-ar="مبنيّون على الثقة.<br/>يُعرَّفون بـ <em>التميّز</em>.">Built on Trust.<br/>Defined by <em>Excellence</em>.</h2>
+      <p class="about-desc rv" data-en="Since 2020, Reem Dental Clinics has been at the forefront of dental care in Egypt . our clinic combine the art and science of dentistry with a deep commitment to patient well-being. we've transformed over 200 smiles and built lasting relationships with patients who trust us as their family's dental home." data-ar="منذ عام 2020 كانت عيادة ريم للأسنان في طليعة رعاية الأسنان في مصر . وتجمع عيادتنا بين فن طب الأسنان وعلمه مع التزام عميق برفاهية المرضى. غيّرنا أكثر من 200 ابتسامة.">Since 2020, Reem Dental Clinic has been at the forefront of dental care in Egypt. our clinic combine the art and science of dentistry with a deep commitment to patient well-being. Over Five Years , we've transformed 200 smiles and built lasting relationships with patients who trust us as their family's dental home.</p>
+
+      <div class="about-pillars rv">
+        <div class="about-pillar">
+          <div class="about-pillar-icon">🏆</div>
+          <div class="about-pillar-text">
+            <strong data-en="Expert Care You Can Trust " data-ar=" رعاية متخصصة يمكنك الوثوق بها ">Expert Care You Can Trust</strong>
+            <span data-en="Delivering high-quality dental services with precision" data-ar="نقدم خدمات طب أسنان عالية الجودة بدقة واحترافية">Delivering high-quality dental services with precision</span>
+          </div>
+        </div>
+        <div class="about-pillar">
+          <div class="about-pillar-icon gold-bg">🔬</div>
+          <div class="about-pillar-text">
+            <strong data-en="Latest Technology" data-ar="أحدث التقنيات">Latest Technology</strong>
+            <span data-en="Digital X-rays, 3D scanning & laser tools" data-ar="أشعة رقمية ومسح ثلاثي الأبعاد وليزر">Digital X-rays, 3D scanning & laser tools</span>
+          </div>
+        </div>
+        <div class="about-pillar">
+          <div class="about-pillar-icon">🌍</div>
+          <div class="about-pillar-text">
+            <strong data-en="Personalized care tailored to each patient’s needs" data-ar=" رعاية مخصصة تناسب احتياجات كل مريض">Personalized care tailored to each patient’s needs</strong>
+            <span data-en="ensure the best possible results." data-ar="تحقيق أفضل النتائج الممكنة">ensure the best possible results.</span>
+          </div>
+        </div>
+        <div class="about-pillar">
+          <div class="about-pillar-icon gold-bg">❤️</div>
+          <div class="about-pillar-text">
+            <strong data-en="Patient-First Values" data-ar="قيم تضع المريض أولاً">Patient-First Values</strong>
+            <span data-en="Comfort, trust and transparency always" data-ar="الراحة والثقة والشفافية دائماً">Comfort, trust and transparency always</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visuals block -->
+    <div class="about-visuals rv">
+      <div class="about-img-main">
+        <img src="./about1.avif" alt="Reem Dental Clinic Interior" loading="lazy"/>
+      </div>
+      <div class="about-img-secondary">
+        <img src="./about2.avif" alt="Doctor with Patient" loading="lazy"/>
+      </div>
+      <div class="about-year-badge">
+        <strong>10</strong>
+        <span>Years of<br/>Excellence</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="sec-hdr ctr">
+    <div class="s-eyebrow rv" data-en="What We Offer" data-ar="ما نقدمه">What We Offer</div>
+    <h2 class="s-title rv" data-en="Our Dental Services" data-ar="خدماتنا">Our Services</h2>
+    <p class="s-sub rv" data-en="Comprehensive dental care under one roof — from cosmetic dentistry to orthodontics, delivered with expertise and compassion." data-ar="رعاية أسنان شاملة تحت سقف واحد — من طب الأسنان التجميلي إلى تقويم الأسنان، تُقدَّم بخبرة وعطف.">Comprehensive dental care under one roof — from cosmetic dentistry to orthodontics, delivered with expertise and compassion.</p>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card rv">
+      <div class="srv-img-wrap">
+        <img src="./service1.avif" alt="Teeth Whitening" loading="lazy"/>
+        <div class="srv-img-overlay"></div>
+        <div class="srv-emoji">✨</div>
+      </div>
+      <div class="srv-body">
+        <h3 data-en="Teeth Whitening" data-ar="تبييض الأسنان">Teeth Whitening</h3>
+        <p data-en="Professional laser whitening for a radiant, confident smile. Safe, effective and long-lasting results in a single session." data-ar="تبييض ليزر احترافي لابتسامة مشرقة وواثقة. نتائج آمنة وفعّالة وطويلة الأمد في جلسة واحدة.">Professional laser whitening for a radiant, confident smile. Safe, effective and long-lasting results in a single session.</p>
+        <a href="#branches" class="srv-link" data-en="Book a session →" data-ar="احجز جلسة →">Book a session →</a>
+      </div>
+    </div>
+    <div class="srv-card rv d1">
+      <div class="srv-img-wrap">
+        <img src="./service2.avif" alt="Dental Implants" loading="lazy"/>
+        <div class="srv-img-overlay"></div>
+        <div class="srv-emoji">🦷</div>
+      </div>
+      <div class="srv-body">
+        <h3 data-en="Implants & Veneers" data-ar="زراعة الأسنان والقشور">Implants & Veneers</h3>
+        <p data-en="Restore your smile with premium implants and porcelain veneers. Natural-looking, permanent solutions by expert surgeons." data-ar="استعد ابتسامتك بزراعات متميزة وقشور البورسلين. حلول دائمة تبدو طبيعية من خبراء جراحيين.">Restore your smile with premium implants and porcelain veneers. Natural-looking, permanent solutions by expert surgeons.</p>
+        <a href="#branches" class="srv-link" data-en="Book a session →" data-ar="احجز جلسة →">Book a session →</a>
+      </div>
+    </div>
+    <div class="srv-card rv d2">
+      <div class="srv-img-wrap">
+        <img src="./service3.avif" alt="Orthodontics" loading="lazy"/>
+        <div class="srv-img-overlay"></div>
+        <div class="srv-emoji">😁</div>
+      </div>
+      <div class="srv-body">
+        <h3 data-en="Orthodontics & Braces" data-ar="تقويم الأسنان">Orthodontics & Braces</h3>
+        <p data-en="Traditional and invisible aligner options for all ages. Straighten your teeth comfortably with our orthodontic specialists." data-ar="خيارات التقويم التقليدي والشفاف لجميع الأعمار. قوّم أسنانك بشكل مريح مع متخصصينا.">Traditional and invisible aligner options for all ages. Straighten your teeth comfortably with our orthodontic specialists.</p>
+        <a href="#branches" class="srv-link" data-en="Book a session →" data-ar="احجز جلسة →">Book a session →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section id="team">
+  <div class="sec-hdr ctr">
+    <div class="s-eyebrow rv" data-en="Meet the Experts" data-ar="تعرّف على الخبراء">Meet the Experts</div>
+    <h2 class="s-title rv" data-en="Our Specialist Team" data-ar="فريقنا المتخصص">Our Specialist Team</h2>
+    <p class="s-sub rv" data-en="Board-certified specialists committed to your comfort and outstanding results." data-ar="متخصصون معتمدون ملتزمون براحتك وبنتائج استثنائية.">Board-certified specialists committed to your comfort and outstanding results.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card rv">
+      <div class="team-img">
+        <img src="./dentist1.avif" alt="Dr. Ahmed" loading="lazy"/>
+        <div class="team-img-overlay"></div>
+        <div class="team-badge" data-en="Founder" data-ar="أخصائي تقويم">Orthodontist</div>
+      </div>
+      <div class="team-body">
+        <h3 data-en="Dr. Moamen" data-ar=" د. أحمد ">Dr. Ahmed </h3>
+        <div class="team-spec" data-en="Orthodontic Specialist" data-ar="أخصائي تقويم الأسنان">Orthodontic Specialist</div>
+        <div class="team-exp" data-en="Over 20 years crafting beautiful smiles with precision and artistry, founder of Reem Dental Group." data-ar="أكثر من 20 عاماً في رسم الابتسامات الجميلة بدقة وإبداع، مؤسس العيادة .">Over 20 years crafting beautiful smiles with precision and artistry, founder of Reem Dental Clinic.</div>
+        <span class="team-years" data-en="Est. 2020" data-ar="منذ 2020">⭐ Est. 2020</span>
+      </div>
+    </div>
+    <div class="team-card rv d1">
+      <div class="team-img">
+        <img src="./dentist2.webp" alt="Dr. Sarah" loading="lazy"/>
+        <div class="team-img-overlay"></div>
+        <div class="team-badge" data-en="Orthodontist" data-ar="استشاري">Consultant</div>
+      </div>
+      <div class="team-body">
+        <h3 data-en="Dr. Mohamed" data-ar="د.  محمد ">Dr. Mohamed </h3>
+        <div class="team-spec" data-en="Prosthodontics & Cosmetic Dentistry Consultant" data-ar="استشاري تركيبات و تجميل">Prosthodontics & Cosmetic Dentistry Consultant</div>
+        <div class="team-exp" data-en="Specialist in invisible aligners and complex bite corrections for children and adults alike." data-ar="متخصصة في التقويم الشفاف وتصحيح الإطباق المعقد للأطفال والبالغين.">Specialist in invisible aligners and complex bite corrections for children and adults alike.</div>
+        <span class="team-years" data-en="12 Years Exp." data-ar="12 عاماً خبرة">⭐ 12 Years Exp.</span>
+      </div>
+    </div>
+    <div class="team-card rv d2">
+      <div class="team-img">
+        <img src="./dentist3.avif" alt="Dr. Tawfic" loading="lazy"/>
+        <div class="team-img-overlay"></div>
+        <div class="team-badge" data-en="Implantologist" data-ar="أستاذ جراحة الفكين">Professor</div>
+      </div>
+      <div class="team-body">
+        <h3 data-en="Dr. Mostafa" data-ar="د. مصطفي  ">Dr. Mostafa </h3>
+        <div class="team-spec" data-en="Professor of Oral & Maxillofacial Surgery – Dental Implant Specialist" data-ar="أستاذ جراحة الوجه و الفكين - زراعة الأسنان">Professor of Oral & Maxillofacial Surgery – Dental Implant Specialist</div>
+        <div class="team-exp" data-en="Expert in full-mouth rehabilitation, advanced implant techniques, and painless surgical procedures." data-ar="خبير في إعادة تأهيل الفم الكامل وتقنيات الزراعة المتقدمة والإجراءات الجراحية غير المؤلمة.">Expert in full-mouth rehabilitation, advanced implant techniques, and painless surgical procedures.</div>
+        <span class="team-years" data-en="15 Years Exp." data-ar="15 عاماً خبرة">⭐ 15 Years Exp.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BEFORE & AFTER ===== -->
+<section id="results">
+  <div class="sec-hdr ctr">
+    <div class="s-eyebrow rv" data-en="Real Transformations" data-ar="تحولات حقيقية">Real Transformations</div>
+    <h2 class="s-title rv" data-en="Before & After" data-ar="قبل وبعد">Before & After</h2>
+    <p class="s-sub rv" data-en="See the life-changing results achieved by our patients at Reem Dental Clinic." data-ar="شاهد النتائج التي غيّرت حياة مرضانا في العيادة .">See the life-changing results achieved by our patients at Reem Dental Clinics.</p>
+  </div>
+  <div class="ba-grid">
+    <div class="ba-card rv">
+      <div class="ba-pair">
+        <div class="ba-side">
+          <img src="./befor1.avif" alt="Before Veneers" loading="lazy"/>
+          <div class="ba-tag l" data-en="Before" data-ar="قبل">Before</div>
+        </div>
+        <div class="ba-side">
+          <img src="./after1.avif" alt="After Veneers" loading="lazy"/>
+          <div class="ba-tag r" data-en="After" data-ar="بعد">After</div>
+        </div>
+      </div>
+      <div class="ba-divider"><div class="ba-divider-dot">↔</div></div>
+      <div class="ba-caption" data-en="✦ Veneers Transformation" data-ar="✦ تحول بالقشور الخزفية">✦ Veneers Transformation</div>
+    </div>
+    
+    <div class="ba-card rv d1">
+      <div class="ba-pair">
+        <div class="ba-side">
+          <img src="./befor2.avif" alt="Before Whitening" loading="lazy"/>
+          <div class="ba-tag l" data-en="Before" data-ar="قبل">Before</div>
+        </div>
+        <div class="ba-side">
+          <img src="./after2.avif" alt="After Whitening" loading="lazy"/>
+          <div class="ba-tag r" data-en="After" data-ar="بعد">After</div>
+        </div>
+      </div>
+      <div class="ba-divider"><div class="ba-divider-dot">↔</div></div>
+      <div class="ba-caption" data-en="✦ Whitening Treatment" data-ar="✦ علاج التبييض">✦ Whitening Treatment</div>
+    </div>
+    <div class="ba-card rv d2">
+      <div class="ba-pair">
+        <div class="ba-side">
+          <img src="./befor3.avif" alt="Before Smile Makeover" loading="lazy"/>
+          <div class="ba-tag l" data-en="Before" data-ar="قبل">Before</div>
+        </div>
+        <div class="ba-side">
+          <img src="./after3.avif" alt="After Smile Makeover" loading="lazy"/>
+          <div class="ba-tag r" data-en="After" data-ar="بعد">After</div>
+        </div>
+      </div>
+      <div class="ba-divider"><div class="ba-divider-dot">↔</div></div>
+      <div class="ba-caption" data-en="✦ Full Smile Makeover" data-ar="✦ تجديد ابتسامة كاملة">✦ Full Smile Makeover</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="sec-hdr ctr">
+    <div class="s-eyebrow rv" data-en="Got Questions?" data-ar="لديك أسئلة؟">Got Questions?</div>
+    <h2 class="s-title rv" data-en="Frequently Asked Questions" data-ar="الأسئلة الأكثر شيوعاً">Frequently Asked Questions</h2>
+    <p class="s-sub rv" data-en="Everything you need to know before your visit." data-ar="كل ما تحتاج معرفته قبل زيارتك.">Everything you need to know before your visit.</p>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item rv">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text" data-en="How long does a teeth whitening session take?" data-ar="كم تستغرق جلسة تبييض الأسنان؟">How long does a teeth whitening session take?</span>
+        <div class="faq-icon-wrap">+</div>
+      </div>
+      <div class="faq-ans" data-en="Our professional laser whitening sessions typically take 45–60 minutes. You'll notice immediate results, with full brightness appearing within 24–48 hours. We recommend avoiding dark-colored foods and drinks for 48 hours post-treatment." data-ar="تستغرق جلسات التبييض بالليزر الاحترافية لدينا عادةً من 45 إلى 60 دقيقة. ستلاحظ نتائج فورية، مع ظهور اللمعان الكامل في غضون 24 إلى 48 ساعة.">Our professional laser whitening sessions typically take 45–60 minutes. You'll notice immediate results, with full brightness appearing within 24–48 hours. We recommend avoiding dark-colored foods and drinks for 48 hours post-treatment.</div>
+    </div>
+    <div class="faq-item rv d1">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text" data-en="Is dental implant surgery painful?" data-ar="هل جراحة زراعة الأسنان مؤلمة؟">Is dental implant surgery painful?</span>
+        <div class="faq-icon-wrap">+</div>
+      </div>
+      <div class="faq-ans" data-en="The procedure is performed under local anesthesia, so you won't feel pain during surgery. Some mild discomfort and swelling is normal for the first 2–3 days. Our team provides complete post-operative care instructions and pain management support." data-ar="يُجرى الإجراء تحت تخدير موضعي، لذا لن تشعر بالألم أثناء الجراحة. من الطبيعي حدوث بعض الانزعاج الخفيف والتورم لمدة 2-3 أيام.">The procedure is performed under local anesthesia, so you won't feel pain during surgery. Some mild discomfort and swelling is normal for the first 2–3 days. Our team provides complete post-operative care instructions and pain management support.</div>
+    </div>
+    <div class="faq-item rv d2">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text" data-en="How can I book an appointment?" data-ar="كيف يمكنني حجز موعد؟">How can I book an appointment?</span>
+        <div class="faq-icon-wrap">+</div>
+      </div>
+      <div class="faq-ans" data-en="You can book an appointment by calling us directly, sending a WhatsApp message, or filling out the contact form on our website" data-ar="
+يمكنك حجز موعد من خلال الاتصال بنا مباشرة أو إرسال رسالة عبر واتساب أو من خلال ملء نموذج التواصل على الموقع الإلكتروني.">You can book an appointment by calling us directly, sending a WhatsApp message, or filling out the contact form on our website.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="sec-hdr ctr">
+    <div class="s-eyebrow rv" data-en="Patient Stories" data-ar="قصص المرضى">Patient Stories</div>
+    <h2 class="s-title rv" data-en="What Our Patients Say" data-ar="ما يقوله مرضانا">What Our Patients Say</h2>
+    <p class="s-sub rv" data-en="Real reviews from real patients — their smiles say it all." data-ar="آراء حقيقية من مرضى حقيقيين — ابتسامتهم تقول كل شيء.">Real reviews from real patients — their smiles say it all.</p>
+  </div>
+  <div class="testi-outer">
+    <div class="testi-track-wrap">
+      <div class="testi-track" id="testiTrack">
+
+        <div class="testi-card">
+          <div class="testi-platform-bar">
+            <svg class="testi-platform-logo" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span class="testi-platform-name">Google</span>
+            <div class="testi-platform-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="testi-card-body">
+            <div class="testi-header-row">
+              <div class="testi-avatar-img"><img src="./face1.avif" alt="Nora" loading="lazy"/></div>
+              <div class="testi-info">
+                <div class="testi-name" data-en="Nora Khalil" data-ar="نورا خليل">Nora Khalil</div>
+                <div class="testi-loc" data-en="Cairo, Egypt" data-ar="القاهرة، مصر">Cairo, Egypt</div>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text" data-en="I had veneers done at Reem Dental Clinic and the transformation was beyond what I expected. The team was incredibly professional!" data-ar="أجريت قشور خزفية في العيادة وكان التحول فوق ما توقعته. الفريق محترف جداً!">I had veneers done at Reem Dental Clinic and the transformation was beyond what I expected. The team was incredibly professional!</p>
+            <div class="testi-time" data-en="2 weeks ago" data-ar="منذ أسبوعين">2 weeks ago</div>
+            <div class="testi-verified">✔ Verified</div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-platform-bar">
+            <svg class="testi-platform-logo" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span class="testi-platform-name">Google</span>
+            <div class="testi-platform-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="testi-card-body">
+            <div class="testi-header-row">
+              <div class="testi-avatar-img"><img src="./face2.avif" alt="Mohamed" loading="lazy"/></div>
+              <div class="testi-info">
+                <div class="testi-name" data-en="Mohamed Taha" data-ar="محمد طه">Mohamed Taha</div>
+                <div class="testi-loc" data-en="Giza, Egypt" data-ar="الجيزة، مصر">Giza, Egypt</div>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text" data-en="Painless experience and stunning results. Highly recommend!" data-ar=" تجربة غير مؤلمة ونتائج رائعة. أنصح بشدة!"> Painless experience and stunning results. Highly recommend!</p>
+            <div class="testi-time" data-en="1 month ago" data-ar="منذ شهر">1 month ago</div>
+            <div class="testi-verified">✔ Verified</div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-platform-bar" style="background:#1877F2;">
+            <svg class="testi-platform-logo" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <span class="testi-platform-name">Facebook</span>
+            <div class="testi-platform-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="testi-card-body">
+            <div class="testi-header-row">
+              <div class="testi-avatar-img"><img src="./face3.avif" alt="Fatma" loading="lazy"/></div>
+              <div class="testi-info">
+                <div class="testi-name" data-en="Fatma Al-Said" data-ar="فاطمة السيد">Fatma Al-Said</div>
+                <div class="testi-loc" data-en="Alexandria, Egypt" data-ar="الإسكندرية، مصر">Alexandria, Egypt</div>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text" data-en="Clean, modern clinic and incredibly welcoming staff!" data-ar="بيئة نظيفة وموظفون ودودون!"> Clean, modern clinic and incredibly welcoming staff!</p>
+            <div class="testi-time" data-en="3 weeks ago" data-ar="منذ 3 أسابيع">3 weeks ago</div>
+            <div class="testi-verified">✔ Verified</div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-platform-bar">
+            <svg class="testi-platform-logo" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span class="testi-platform-name">Google</span>
+            <div class="testi-platform-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="testi-card-body">
+            <div class="testi-header-row">
+              <div class="testi-avatar-img"><img src="./face4.avif" alt="Khalid" loading="lazy"/></div>
+              <div class="testi-info">
+                <div class="testi-name" data-en="Khalid Abdulrahman" data-ar="خالد عبدالرحمن">Khalid Abdulrahman</div>
+                <div class="testi-loc" data-en="Egypt, Giza" data-ar="الجيزة، مصر">Giza,Egypt</div>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text" data-en="The reputation is well-deserved — cutting-edge equipment and genuinely caring staff!" data-ar=" السمعة تستحق — معدات متطورة وكوادر رائعة!"> The reputation is well-deserved — cutting-edge equipment and genuinely caring staff!</p>
+            <div class="testi-time" data-en="2 months ago" data-ar="منذ شهرين">2 months ago</div>
+            <div class="testi-verified">✔ Verified</div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-platform-bar" style="background:#1877F2;">
+            <svg class="testi-platform-logo" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <span class="testi-platform-name">Facebook</span>
+            <div class="testi-platform-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="testi-card-body">
+            <div class="testi-header-row">
+              <div class="testi-avatar-img"><img src="./face5.avif" alt="Layla" loading="lazy"/></div>
+              <div class="testi-info">
+                <div class="testi-name" data-en="Layla Hassan" data-ar="ليلى حسن">Layla Hassan</div>
+                <div class="testi-loc" data-en="Cairo, Egypt" data-ar="القاهرة، مصر">Cairo, Egypt</div>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text" data-en="The whitening results were absolutely amazing! Noticed a huge difference after just one session. The whole team made me feel so comfortable." data-ar="نتائج التبييض كانت مذهلة! لاحظت فرقاً كبيراً بعد جلسة واحدة فقط. الفريق أشعرني بالراحة التامة.">The whitening results were absolutely amazing! Noticed a huge difference after just one session. The whole team made me feel so comfortable.</p>
+            <div class="testi-time" data-en="1 week ago" data-ar="منذ أسبوع">1 week ago</div>
+            <div class="testi-verified">✔ Verified</div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-platform-bar">
+            <svg class="testi-platform-logo" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span class="testi-platform-name">Google</span>
+            <div class="testi-platform-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="testi-card-body">
+            <div class="testi-header-row">
+              <div class="testi-avatar-img"><img src="./face6.avif" alt="Omar" loading="lazy"/></div>
+              <div class="testi-info">
+                <div class="testi-name" data-en="Youssef Ali" data-ar="يوسف علي">Youssef Ali</div>
+                <div class="testi-loc" data-en="Cairo, Egypt" data-ar="القاهرة، مصر">Cairo, Egypt</div>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text" data-en="Best dental clinic in Egypt without question. Professional, hygienic and the results speak for themselves. My whole family is now a patient here." data-ar="أفضل عيادة أسنان في مصر بلا شك. محترفون ونظافة تامة والنتائج تتكلم عن نفسها.">Best dental clinic in Egypt without question. Professional, hygienic and the results speak for themselves. My whole family is now a patient here.</p>
+            <div class="testi-time" data-en="3 months ago" data-ar="منذ 3 أشهر">3 months ago</div>
+            <div class="testi-verified">✔ Verified</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button class="t-nav-btn" id="testiPrevBtn" onclick="testiPrev()">‹</button>
+      <div class="t-dots" id="tDots"></div>
+      <button class="t-nav-btn" id="testiNextBtn" onclick="testiNext()">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BRANCHES & CONTACT ===== -->
+<section id="branches">
+  <div class="sec-hdr">
+    <div class="s-eyebrow rv" data-en="Find Us" data-ar="اعثر علينا">Find Us</div>
+    <h2 class="s-title rv" data-en="Our Branches & Contact" data-ar="فروعنا وتواصل معنا">Our Branches & Contact</h2>
+    <p class="s-sub rv" data-en="Visit us at one of our locations or send us a message — we'll reply instantly on WhatsApp." data-ar="زرنا في أحد فروعنا أو أرسل لنا رسالة — سنرد فوراً عبر واتساب.">Visit us at one of our locations or send us a message — we'll reply instantly on WhatsApp.</p>
+  </div>
+  <div class="branch-wrap">
+    <div class="branch-list">
+      <div class="branch-card sel rv" onclick="selectBranch(this,'01095501766','Cairo — Nasr City')">
+        <div class="branch-head">
+          <div class="branch-ico">📍</div>
+          <h3 data-en="Cairo — Nasr City" data-ar="القاهرة — مدينة نصر — مصطفي النحاس ">Cairo — Nasr City</h3>
+        </div>
+        <div class="branch-addr" data-en="Nasr City, Cairo, Egypt" data-ar="مدينة نصر، القاهرة، مصر">Mostafa El-Nahaas , Nasr City , Cairo , Egypt</div>
+      </div>
+      <div class="branch-card rv d1" onclick="selectBranch(this,'0233021500','Cairo — Mohandessin')">
+        <div class="branch-head">
+          <div class="branch-ico">📞</div>
+          <h3 data-en="Cairo — Mohandessin" data-ar="رقم العيادة "> Clinic Number </h3>
+        </div>
+        <div class="branch-phone">📞 01095501766</div>
+      </div>
+      <div class="branch-card rv d2" onclick="selectBranch(this,'')">
+        <div class="branch-head">
+          <div class="branch-ico">📍</div>
+          <h3 data-en="Contact Form" data-ar=" نموذج التواصل">Contact Form</h3>
+        </div>
+        <div class="branch-addr" data-en="Fill Your Information in the Contact Form" data-ar="املأ بياناتك في نموذج التواصل">Fill Your Information in the Contact Form</div>
+      </div>
+    </div>
+
+    <!-- CHANGE 5: placeholders updated via JS on lang toggle -->
+    <div class="contact-box rv d1">
+      <h3 data-en="Send Us a Message" data-ar="أرسل لنا رسالة">Send Us a Message</h3>
+      <p data-en="We'll reply instantly via WhatsApp 💬" data-ar="سنرد فوراً عبر واتساب 💬">We'll reply instantly via WhatsApp 💬</p>
+      <div class="fg-row">
+        <div class="fg">
+          <label data-en="Your Name" data-ar="اسمك">Your Name</label>
+          <input type="text" id="uName"
+                 data-placeholder-en="Write Your Name"
+                 data-placeholder-ar="اكتب اسمك"
+                 placeholder="Write Your Name"/>
+        </div>
+        <div class="fg">
+          <label data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</label>
+          <input type="tel" id="uPhone"
+                 data-placeholder-en="Write Your Number"
+                 data-placeholder-ar="اكتب رقمك"
+                 placeholder="Write Your Number"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label data-en="Service Needed" data-ar="الخدمة المطلوبة">Service Needed</label>
+        <select id="srvSel">
+          <option data-en="Teeth Whitening"      data-ar="تبييض الأسنان">Teeth Whitening</option>
+          <option data-en="Dental Implants"       data-ar="زراعة الأسنان">Dental Implants</option>
+          <option data-en="Orthodontics / Braces" data-ar="تقويم الأسنان">Orthodontics / Braces</option>
+          <option data-en="Veneers"               data-ar="قشور خزفية">Veneers</option>
+          <option data-en="General Checkup"       data-ar="كشف عام">General Checkup</option>
+          <option data-en="Other Service"         data-ar="خدمة أخرى">Other Service</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label data-en="Your Message" data-ar="رسالتك">Your Message</label>
+        <textarea id="uMsg"
+                  data-placeholder-en="Write Your Message..."
+                  data-placeholder-ar="اكتب رسالتك هنا..."
+                  placeholder="Write Your Message..."></textarea>
+      </div>
+      <button class="send-wa-btn" onclick="sendWA()">
+        <span>💬</span>
+        <span data-en="Send via WhatsApp" data-ar="أرسل عبر واتساب">Send via WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="ft-brand">
+      <a href="#" class="logo-wrap">
+        <img src="./reem-dental-clinic-Logo.jpeg" class="logo-circle" style="border-color: rgba(200,151,74,0.6);">
+        <div class="logo-text">
+          <span class="logo-en" style="color:#fff;">Reem Dental Clinic</span>
+          <span class="logo-ar" style="color:var(--gold-light);">ابتسامة بالعلم و التقنية </span>
+        </div>
+      </a>
+      <p data-en="Providing exceptional dental care since 2020. we are committed to transforming smiles and changing lives." data-ar="نقدم رعاية أسنان استثنائية منذ 2020. نلتزم بتغيير الابتسامات وتحويل الحياة.">Providing exceptional dental care since 2020. we are committed to transforming smiles and changing lives.</p>
+      <div class="ft-soc">
+        <a href="https://wa.me/201095501766" target="_blank" class="soc-wa" title="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.089.537 4.049 1.475 5.747L.057 23.776a.5.5 0 0 0 .61.647l6.162-1.59A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.822 9.822 0 0 1-5.017-1.373l-.36-.213-3.73.961.99-3.621-.235-.372A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/reem.radwan.96/" target="_blank" class="soc-ig" title="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.facebook.com/remo.radwan.96" target="_blank" class="soc-fb" title="Facebook">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h4 data-en="Services" data-ar="الخدمات">Services</h4>
+      <a href="#services"><div class="footer-link-icon">✨</div><span data-en="Teeth Whitening" data-ar="تبييض الأسنان">Teeth Whitening</span></a>
+      <a href="#services"><div class="footer-link-icon">🦷</div><span data-en="Dental Implants" data-ar="زراعة الأسنان">Dental Implants</span></a>
+      <a href="#services"><div class="footer-link-icon">😁</div><span data-en="Orthodontics" data-ar="تقويم الأسنان">Orthodontics</span></a>
+      <a href="#services"><div class="footer-link-icon">💎</div><span data-en="Veneers" data-ar="قشور خزفية">Veneers</span></a>
+      <a href="#services"><div class="footer-link-icon">🧒</div><span data-en="Pediatric Dentistry" data-ar="طب أسنان الأطفال">Pediatric Dentistry</span></a>
+    </div>
+
+    <div>
+      <h4 data-en="Contact" data-ar="تواصل">Contact</h4>
+      <a href="tel:01095501766"><div class="footer-link-icon">📞</div><span>01095501766</span></a>
+      <a href="https://www.instagram.com/reem.radwan.96/" target="_blank"><div class="footer-link-icon">📷</div><span>@Reemclinic</span></a>
+      <a href="https://wa.me/201095501766" target="_blank"><div class="footer-link-icon">💬</div><span data-en="WhatsApp Us" data-ar="تواصل واتساب">WhatsApp Us</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <span class="gold">Reem Dental Clinics</span>. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></span>
+    <span data-en="Crafted with ❤️ for brighter smiles" data-ar="صُنع بـ ❤️ لابتسامات أكثر إشراقاً">Crafted with ❤️ for brighter smiles</span>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ── LANGUAGE ──────────────────────────
+let lang = 'en';
+function toggleLang() {
+  lang = lang === 'en' ? 'ar' : 'en';
+  const html = document.documentElement;
+  html.setAttribute('lang', lang);
+  document.getElementById('langLbl').textContent = lang === 'en' ? 'العربية' : 'English';
+
+  // Update all data-en / data-ar text nodes
+  document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+    const v = el.getAttribute('data-' + lang);
+    if (v) el.innerHTML = v;
+  });
+
+  // CHANGE 5: update placeholders for contact form inputs/textareas
+  document.querySelectorAll('[data-placeholder-en][data-placeholder-ar]').forEach(el => {
+    el.placeholder = el.getAttribute('data-placeholder-' + lang);
+  });
+
+  // Reset slider on lang change
+  tIdx = 0;
+  buildTestiDots();
+  updateTestiSlider();
+}
+
+// ── HEADER SCROLL + SCROLL-TO-TOP ─────
+window.addEventListener('scroll', () => {
+  document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 40);
+  document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 400);
+  const secs = ['about','services','team','results','faq','testimonials','branches'];
+  let cur = '';
+  secs.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) cur = id;
+  });
+  document.querySelectorAll('.nl').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+}, { passive: true });
+
+// ── MOBILE MENU ────────────────────────
+function toggleMenu() {
+  document.getElementById('mobNav').classList.toggle('open');
+  document.getElementById('burgerBtn').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobNav').classList.remove('open');
+  document.getElementById('burgerBtn').classList.remove('open');
+}
+
+// ── HERO SLIDER ────────────────────────
+let heroIdx = 0;
+const heroSlides = document.querySelectorAll('.hero-slide');
+const heroDotEls = document.querySelectorAll('.hdot');
+function heroGo(idx) {
+  heroSlides[heroIdx].classList.remove('active');
+  heroDotEls[heroIdx].classList.remove('active');
+  heroIdx = ((idx % heroSlides.length) + heroSlides.length) % heroSlides.length;
+  heroSlides[heroIdx].classList.add('active');
+  heroDotEls[heroIdx].classList.add('active');
+}
+setInterval(() => heroGo(heroIdx + 1), 5500);
+
+// ── FAQ ────────────────────────────────
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── TESTIMONIALS SLIDER ────────────────
+let tIdx = 0;
+
+function getVisibleCount() {
+  const w = window.innerWidth;
+  if (w > 1200) return 5;
+  if (w > 1024) return 4;
+  if (w > 768)  return 3;
+  if (w > 520)  return 2;
+  return 1;
+}
+
+function getCardWidth() {
+  const track = document.getElementById('testiTrack');
+  const cards = track.querySelectorAll('.testi-card');
+  if (!cards.length) return 0;
+  return cards[0].getBoundingClientRect().width + 14;
+}
+
+function getMaxIdx() {
+  const cards = document.querySelectorAll('.testi-card').length;
+  return Math.max(0, cards - getVisibleCount());
+}
+
+function buildTestiDots() {
+  const dotsEl = document.getElementById('tDots');
+  if (!dotsEl) return;
+  const cards = document.querySelectorAll('.testi-card').length;
+  const vis = getVisibleCount();
+  const totalDots = Math.max(1, cards - vis + 1);
+  dotsEl.innerHTML = '';
+  for (let i = 0; i < totalDots; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'tdot' + (i === tIdx ? ' active' : '');
+    btn.onclick = () => testiGo(i);
+    dotsEl.appendChild(btn);
+  }
+}
+
+function updateTestiSlider() {
+  const track = document.getElementById('testiTrack');
+  if (!track) return;
+  const cardW = getCardWidth();
+  const maxIdx = getMaxIdx();
+  tIdx = Math.max(0, Math.min(tIdx, maxIdx));
+  const dir = document.documentElement.getAttribute('lang') === 'ar' ? 1 : -1;
+  track.style.transform = `translateX(${dir * tIdx * cardW}px)`;
+  const dots = document.querySelectorAll('.tdot');
+  dots.forEach((d, i) => d.classList.toggle('active', i === tIdx));
+}
+
+function testiNext() { tIdx = Math.min(tIdx + 1, getMaxIdx()); updateTestiSlider(); }
+function testiPrev() { tIdx = Math.max(tIdx - 1, 0); updateTestiSlider(); }
+function testiGo(i)  { tIdx = Math.max(0, Math.min(i, getMaxIdx())); updateTestiSlider(); }
+
+window.addEventListener('DOMContentLoaded', () => { buildTestiDots(); updateTestiSlider(); });
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { tIdx = Math.min(tIdx, getMaxIdx()); buildTestiDots(); updateTestiSlider(); }, 150);
+});
+
+// ── BRANCH SELECTION ───────────────────
+let selPhone = '01095501766';
+function selectBranch(card, phone, name) {
+  document.querySelectorAll('.branch-card').forEach(c => c.classList.remove('sel'));
+  card.classList.add('sel');
+  selPhone = phone;
+  const sel = document.getElementById('branchSel');
+  for (let o of sel.options) { if (o.value === phone) { o.selected = true; break; } }
+}
+function onBranchChange(sel) {
+  selPhone = sel.value;
+  document.querySelectorAll('.branch-card').forEach(c => {
+    c.classList.toggle('sel', c.getAttribute('onclick')?.includes(sel.value));
+  });
+}
+
+// ── WHATSAPP SEND ──────────────────────
+function sendWA() {
+  const name    = document.getElementById('uName').value.trim() || 'Patient';
+  const phone   = document.getElementById('uPhone').value.trim();
+  const service = document.getElementById('srvSel').value;
+  const msg     = document.getElementById('uMsg').value.trim();
+  const text    = encodeURIComponent(
+    `Hello Value Dental Clinic! 👋\n\n` +
+    `Name: ${name}\nPhone: ${phone}\nService: ${service}\n` +
+    `Message: ${msg || 'I would like to book an appointment.'}`
+  );
+  const clean = selPhone.replace(/\D/g,'');
+  const waNum = clean.startsWith('0') ? '2' + clean : clean;
+  window.open(`https://wa.me/${waNum}?text=${text}`, '_blank');
+}
+
+// ── REVEAL ON SCROLL ───────────────────
+const rvObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+// ── COUNTER ANIMATION ──────────────────
+const cntObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.getAttribute('data-target'));
+    let cur = 0; const dur = 1800;
+    const step = target / (dur / 16);
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = target >= 1000
+        ? Math.floor(cur).toLocaleString() + '+'
+        : Math.floor(cur) + '+';
+      if (cur >= target) clearInterval(t);
+    }, 16);
+    cntObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-num-el[data-target]').forEach(el => cntObs.observe(el));
+</script>
+</body>
+</html>
